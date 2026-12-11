@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0%" stop-color="#18141f"/>
+      <stop offset="100%" stop-color="#07070a"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d9ccf7"/>
+      <stop offset="100%" stop-color="#8a7ab8"/>
+    </linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <circle cx="50" cy="50" r="49" fill="url(#bg)" stroke="#2a2535" stroke-width="1"/>
+
+  <g stroke="url(#line)" stroke-width="2.1" stroke-linecap="round" fill="none">
+    <line x1="50" y1="19" x2="23" y2="81"/>
+    <line x1="50" y1="19" x2="77" y2="81"/>
+    <line x1="37" y1="55" x2="63" y2="55"/>
+  </g>
+
+  <circle cx="50" cy="19" r="5.4" fill="#b294f0" filter="url(#glow)"/>
+  <circle cx="23" cy="81" r="3.6" fill="#cdbdf2"/>
+  <circle cx="77" cy="81" r="3.6" fill="#cdbdf2"/>
+  <circle cx="37" cy="55" r="3.1" fill="#9a86cf"/>
+  <circle cx="63" cy="55" r="3.1" fill="#9a86cf"/>
+</svg>
