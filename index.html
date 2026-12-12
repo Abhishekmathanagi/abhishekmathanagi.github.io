@@ -355,47 +355,6 @@ section{position:relative;padding-block:6.5rem;}
   border:1px dashed var(--border);border-radius:14px;padding:1.4rem;
 }
 
-/* ============== ADMIN PANEL ============== */
-.admin-toggle{
-  display:block;margin:1.6rem auto 0;font-size:.82rem;color:var(--accent-soft);
-  border:1px solid rgba(178,148,240,.3);padding:.6rem 1.2rem;border-radius:999px;
-  transition:border-color .3s, background .3s;
-}
-.admin-toggle:hover{border-color:var(--accent);background:rgba(178,148,240,.08);}
-.admin-panel{background:var(--bg-alt);border-top:1px dashed rgba(178,148,240,.3);border-bottom:1px dashed rgba(178,148,240,.3);}
-.admin-list{display:flex;flex-direction:column;gap:.8rem;margin-bottom:2.4rem;}
-.admin-row{
-  display:flex;align-items:center;gap:1rem;border:1px solid var(--border);border-radius:12px;
-  padding:.9rem 1.1rem;background:var(--bg);
-}
-.admin-row .ar-title{font-weight:600;font-size:.92rem;flex:1;min-width:0;}
-.admin-row .ar-tag{font-size:.76rem;color:var(--fg-faint);}
-.admin-row button{
-  font-size:.76rem;border:1px solid var(--border);border-radius:999px;padding:5px 12px;flex-shrink:0;
-  transition:border-color .25s, color .25s;
-}
-.admin-row button:hover{border-color:var(--accent);color:var(--accent);}
-.admin-row button.danger:hover{border-color:#e08a8a;color:#e08a8a;}
-.admin-form, .admin-actions{
-  border:1px solid var(--border);border-radius:16px;padding:1.6rem;background:var(--bg);margin-bottom:1.2rem;
-}
-.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem;}
-@media (max-width:620px){ .admin-grid{grid-template-columns:1fr;} }
-.admin-form input, .admin-form textarea{
-  width:100%;background:var(--bg-alt);border:1px solid var(--border);border-radius:10px;color:var(--fg);
-  padding:.7rem .9rem;font-size:.86rem;font-family:var(--font-body);margin-bottom:.8rem;resize:vertical;
-}
-.admin-form input:focus, .admin-form textarea:focus{outline:none;border-color:var(--accent-soft);}
-.admin-btn{
-  border:1px solid var(--border);border-radius:999px;padding:.7rem 1.4rem;font-size:.85rem;
-  transition:border-color .25s, background .25s;
-}
-.admin-btn.primary{background:var(--accent);color:#0a0710;font-weight:600;border-color:var(--accent);}
-.admin-btn.primary:hover{box-shadow:0 8px 24px -8px var(--accent-glow);}
-.admin-btn:not(.primary):hover{border-color:var(--accent-soft);}
-.admin-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
-.admin-status{font-size:.82rem;color:var(--fg-dim);}
-
 /* ============== EDUCATION ============== */
 .edu-layout{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;}
 @media (max-width:860px){ .edu-layout{grid-template-columns:1fr;gap:2.6rem;} }
@@ -509,8 +468,8 @@ footer b{color:var(--fg-dim);}
    this guarantees the loading screen never gets stuck and the site still
    works, just without the fancy entrance animation. */
 (function(){
-  // stop the browser from restoring a previous scroll position (e.g. after
-  // testing the #admin panel) — this page should always open at the top
+  // stop the browser from restoring a previous scroll position —
+  // this page should always open at the top
   if('scrollRestoration' in history){ history.scrollRestoration = 'manual'; }
   window.scrollTo(0,0);
   function forceReveal(){
@@ -685,38 +644,6 @@ footer b{color:var(--fg-dim);}
     <div class="project-grid" id="projectGrid"></div>
 
     <div class="projects-more reveal">More projects are added here regularly — check back soon.</div>
-
-    <button id="adminToggle" class="admin-toggle" hidden type="button">⚙ Edit projects</button>
-  </div>
-</section>
-
-<!-- ================= ADMIN PANEL (owner-only, shown via JS) ================= -->
-<section id="adminPanel" class="wrap admin-panel" hidden>
-  <div class="container">
-    <div class="eyebrow"><span class="num">⚙</span>Admin — Projects</div>
-    <h2 class="section-title" style="margin-bottom:.6rem;">Add, edit or remove projects</h2>
-    <p style="color:var(--fg-dim);font-size:.9rem;margin-bottom:2rem;">Make your changes below, then hit "Save" — it downloads an updated <code>index.html</code> with everything baked in. Upload that one file to your host (replacing the old one) and it's live. No code editing required.</p>
-
-    <div id="adminList" class="admin-list"></div>
-
-    <div class="admin-form" id="adminForm">
-      <h3 style="font-size:1.1rem;margin-bottom:1rem;">Add a new project</h3>
-      <div class="admin-grid">
-        <input type="text" id="af-title" placeholder="Project title">
-        <input type="text" id="af-tag" placeholder="Tag (e.g. RAG Q&A System)">
-      </div>
-      <textarea id="af-desc" placeholder="Short description" rows="2"></textarea>
-      <input type="text" id="af-tech" placeholder="Tech used, comma-separated (e.g. Python, FastAPI, React)">
-      <textarea id="af-bullets" placeholder="Detail bullets — one per line" rows="4"></textarea>
-      <input type="text" id="af-link" placeholder="Live / GitHub link (optional)">
-      <button id="af-add" class="admin-btn primary" type="button">Add project</button>
-    </div>
-
-    <div class="admin-actions">
-      <button id="adminSave" class="admin-btn primary" type="button">Save (download updated file)</button>
-      <button id="adminClose" class="admin-btn" type="button">Close panel</button>
-      <span id="adminStatus" class="admin-status"></span>
-    </div>
   </div>
 </section>
 
@@ -1007,8 +934,8 @@ try{
   });
 
   /* ---------------- PROJECTS: data lives in #projects-data (JSON) ----------------
-     The owner can add/edit/remove projects live via the admin panel (see below),
-     which re-renders this grid and republishes the page for every visitor.
+     To add/edit/remove a project, just update the JSON in that script tag
+     (near the top of this file) and redeploy.
   ------------------------------------------------------------- */
   function escapeHtml(s){
     return String(s==null?'':s).replace(/[&<>"']/g, function(c){
@@ -1053,123 +980,6 @@ try{
   }
   var projectsState = loadProjects();
   renderProjects(projectsState);
-
-  /* ---------------- ADMIN PANEL (owner-only self-publish) ---------------- */
-  (function(){
-    var toggleBtn = document.getElementById('adminToggle');
-    var panel = document.getElementById('adminPanel');
-    var listEl = document.getElementById('adminList');
-    var statusEl = document.getElementById('adminStatus');
-
-    function renderAdminList(){
-      listEl.innerHTML = projectsState.map(function(p, i){
-        return '<div class="admin-row">'+
-          '<span class="ar-title">'+escapeHtml(p.title)+'</span>'+
-          '<span class="ar-tag">'+escapeHtml(p.tag||'')+'</span>'+
-          '<button type="button" data-del="'+i+'" class="danger">Remove</button>'+
-        '</div>';
-      }).join('') || '<p style="color:var(--fg-faint);font-size:.85rem;">No projects yet — add one below.</p>';
-      listEl.querySelectorAll('[data-del]').forEach(function(btn){
-        btn.addEventListener('click', function(){
-          projectsState.splice(parseInt(btn.getAttribute('data-del'),10), 1);
-          renderAdminList();
-          renderProjects(projectsState);
-        });
-      });
-    }
-
-    document.getElementById('af-add').addEventListener('click', function(){
-      var title = document.getElementById('af-title').value.trim();
-      var tag = document.getElementById('af-tag').value.trim();
-      var desc = document.getElementById('af-desc').value.trim();
-      var tech = document.getElementById('af-tech').value.split(',').map(function(s){return s.trim();}).filter(Boolean);
-      var bullets = document.getElementById('af-bullets').value.split('\n').map(function(s){return s.trim();}).filter(Boolean);
-      var link = document.getElementById('af-link').value.trim() || '#';
-      if(!title || !desc){ statusEl.textContent = 'Please fill at least a title and description.'; return; }
-      projectsState.push({title:title, tag:tag, desc:desc, tech:tech, bullets:bullets, link:link});
-      ['af-title','af-tag','af-desc','af-tech','af-bullets','af-link'].forEach(function(id){ document.getElementById(id).value=''; });
-      renderAdminList();
-      renderProjects(projectsState);
-      statusEl.textContent = 'Added. Click "Save & publish" to make it live for everyone.';
-    });
-
-    document.getElementById('adminClose').addEventListener('click', function(){
-      panel.hidden = true;
-    });
-    toggleBtn.addEventListener('click', function(){
-      panel.hidden = !panel.hidden;
-      if(!panel.hidden){ renderAdminList(); window.scrollTo({top: panel.getBoundingClientRect().top + window.scrollY - 70, behavior:'smooth'}); }
-    });
-
-    document.getElementById('adminSave').addEventListener('click', function(){
-      statusEl.textContent = 'Preparing file…';
-      saveProjectsToDom(projectsState);
-      try{
-        downloadUpdatedSite();
-        statusEl.textContent = 'Downloaded updated index.html — upload it to your host to replace the old one. (The other files — hero.jpg, profile.jpg, logo.svg, resume.pdf — don’t change, so you only need to re-upload this one file.)';
-      }catch(err){
-        statusEl.textContent = 'Could not generate the file (' + (err && err.message || 'unknown error') + ').';
-      }
-    });
-
-    /* Admin controls are a convenience toggle, not a login: anyone with the
-       page's file can open it in a text editor anyway. Show the button via
-       a URL hash so regular visitors never see it: yoursite.com/#admin */
-    function checkAdminAccess(){
-      if(location.hash.indexOf('admin') !== -1){ toggleBtn.hidden = false; }
-    }
-    checkAdminAccess();
-    window.addEventListener('hashchange', checkAdminAccess);
-  })();
-
-  /* ---------------- build a clean, portable copy of the current page ----------------
-     Strips every runtime-added inline style/class (animation state, preloader,
-     open panels) back to a fresh first-load state, with the current project
-     list baked into #projects-data. Works with no server and no Claude platform.
-  ------------------------------------------------------------- */
-  function buildCleanHtml(){
-    var clone = document.documentElement.cloneNode(true);
-    clone.querySelector('body').classList.remove('loaded');
-    var preloader = clone.querySelector('#preloader');
-    if(preloader){ preloader.removeAttribute('style'); }
-    var preCount = clone.querySelector('#preCount'); if(preCount) preCount.textContent = '0';
-    var preBar = clone.querySelector('#preBarFill'); if(preBar) preBar.removeAttribute('style');
-    ['#siteNav','#scrollCue','#heroImg','#avatarCard'].forEach(function(sel){
-      var el = clone.querySelector(sel); if(el) el.removeAttribute('style');
-    });
-    clone.querySelectorAll('.hero-entrance').forEach(function(el){ el.removeAttribute('style'); });
-    clone.querySelectorAll('.skill-card, .project-card, .milestone-card').forEach(function(el){ el.removeAttribute('style'); el.classList.remove('open'); });
-    clone.querySelectorAll('.reveal').forEach(function(el){ el.classList.remove('in'); });
-    var timelineFill = clone.querySelector('#timelineFill'); if(timelineFill) timelineFill.removeAttribute('style');
-    var progressBar = clone.querySelector('#progressBar'); if(progressBar) progressBar.removeAttribute('style');
-    var cursorGlow = clone.querySelector('#cursorGlow'); if(cursorGlow) cursorGlow.removeAttribute('style');
-    return '<!doctype html>\n' + clone.outerHTML;
-  }
-
-  function downloadUpdatedSite(){
-    var html = buildCleanHtml();
-    if(window.claude && window.claude.use){
-      // running inside the Claude artifact viewer, which sandboxes plain
-      // download links — use its dedicated downloads capability instead
-      window.claude.use('downloads').then(function(downloads){
-        if(!downloads) throw new Error('downloads not available in this view');
-        return downloads.save({filename:'index.html', data: html});
-      }).catch(function(err){
-        var statusEl = document.getElementById('adminStatus');
-        if(statusEl) statusEl.textContent = 'Could not download (' + (err && err.message || 'unknown error') + ').';
-      });
-      return;
-    }
-    var blob = new Blob([html], {type:'text/html'});
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'index.html';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-  }
 
   /* ---------------- avatar tilt ---------------- */
   applyTilt(document.getElementById('avatarCard'), 8);
