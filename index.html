@@ -1,4 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abhishek Mathangi</title>
+<meta name="description" content="AI/ML engineer building RAG pipelines, AI agents, and intelligent solutions with Python, LangChain and machine learning.">
+<link rel="canonical" href="https://abhishekmathanagi.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abhishek Mathangi">
+<meta property="og:title" content="Abhishek Mathangi | AI/ML Engineer">
+<meta property="og:description" content="AI/ML engineer building RAG pipelines, AI agents, and intelligent solutions with Python, LangChain and machine learning.">
+<meta property="og:url" content="https://abhishekmathanagi.github.io/">
+<meta property="og:image" content="https://abhishekmathanagi.github.io/hero.jpg">
+<meta property="og:image:width" content="1740">
+<meta property="og:image:height" content="1160">
+<meta property="og:image:alt" content="Abhishek Mathangi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Abhishek Mathangi | AI/ML Engineer">
+<meta name="twitter:description" content="AI/ML engineer building RAG pipelines, AI agents, and intelligent solutions with Python, LangChain and machine learning.">
+<meta name="twitter:image" content="https://abhishekmathanagi.github.io/hero.jpg">
 <meta name="claude:search" content="Portfolio website for Abhishek Mathangi, an AI/ML engineer. Dark theme with light-purple accent, full-bleed photo hero with a 3D particle field and a scroll-triggered split-text transition, tilt-on-hover project cards, and sections for skills, projects, education and contact. Resembles a modern agency-style one-page developer portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -166,6 +186,7 @@ body:not(.loaded){overflow:hidden;height:100vh;}
   font-weight:700;line-height:.95;letter-spacing:-.02em;
   text-transform:uppercase;
 }
+@media (max-width:479px){ .hero-title{font-size:8.4vw;} } /* keep the full name on one line on phones */
 .hero-title .copy{
   position:absolute;top:0;left:0;white-space:nowrap;will-change:transform,clip-path;
 }
@@ -436,6 +457,8 @@ footer b{color:var(--fg-dim);}
 </style>
 
 <meta name="claude:viewport-fit-sides" content="cover">
+</head>
+<body>
 
 <div class="cursor-glow" id="cursorGlow"></div>
 <div class="progress-bar" id="progressBar"></div>
@@ -861,17 +884,20 @@ try{
       positions[i*3+2] = (Math.random()-0.5)*20;
     }
     geo.setAttribute('position', new THREE.BufferAttribute(positions,3));
-    var mat = new THREE.PointsMaterial({color:0xb294f0, size:0.055, transparent:true, opacity:0.85});
+    /* 3D colors follow the --accent token; the wireframe is a lighter tint of it */
+    var accent = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
+    var accentLight = accent.clone().lerp(new THREE.Color(0xffffff), 0.36);
+    var mat = new THREE.PointsMaterial({color:accent, size:0.055, transparent:true, opacity:0.85});
     var points = new THREE.Points(geo, mat);
     scene.add(points);
 
     /* floating wireframe node-sphere, echoes the logo mark */
     var icoGeo = new THREE.IcosahedronGeometry(3.1, 1);
-    var icoMat = new THREE.MeshBasicMaterial({color:0xcdbdf2, wireframe:true, transparent:true, opacity:0.35});
+    var icoMat = new THREE.MeshBasicMaterial({color:accentLight, wireframe:true, transparent:true, opacity:0.35});
     var ico = new THREE.Mesh(icoGeo, icoMat);
     ico.position.set(6.5, 1.5, -4);
     scene.add(ico);
-    var nodeMat = new THREE.MeshBasicMaterial({color:0xb294f0});
+    var nodeMat = new THREE.MeshBasicMaterial({color:accent});
     var nodePositions = icoGeo.attributes.position;
     var nodeGroup = new THREE.Group();
     for(var vi=0; vi<nodePositions.count; vi+=3){
@@ -1063,3 +1089,5 @@ try{
 }
 }
 </script>
+</body>
+</html>
