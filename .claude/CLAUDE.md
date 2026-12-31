@@ -18,7 +18,7 @@ Claude Docs artifact this project keeps a link to, or regenerate from this file.
 
 ## Architecture — index.html, top to bottom
 
-1. **Head**: title, meta tags, Google Fonts link, one big `<style>` block.
+1. **Head**: title, meta tags (including Open Graph/Twitter link previews), Google Fonts link, one big `<style>` block.
    The top of that block is `:root { }` — the entire theming system.
 2. **Preloader + safety-net script**: inline `<script>` guaranteeing the
    loading screen never gets stuck even if CDN libraries fail (handles
@@ -42,9 +42,12 @@ Claude Docs artifact this project keeps a link to, or regenerate from this file.
 ## Theming — THIS IS WHAT TO EDIT WHEN CHANGING THE THEME
 
 Every color/font is a CSS custom property declared once in `:root` at the
-top of the `<style>` block. Nothing else hardcodes a color — every rule
-reads `var(--token-name)`. Change these values only; nothing else needs
-to change:
+top of the `<style>` block. Every use of the accent color reads from these
+tokens, including the translucent hover/glow effects (`color-mix()` on
+`--accent`) and the Three.js hero colors (read from `--accent` at load).
+A few neutral shades are still written directly in the CSS: card hover
+backgrounds, the scrollbar thumb, the hero photo overlay, dark text on
+light buttons, and the green status dot. `logo.svg` has its own colors.
 
 | Token | Current value | Controls |
 |---|---|---|
@@ -57,12 +60,12 @@ to change:
 | `--fg-faint` | `#5e5a6c` | Faintest text (labels, numbers) |
 | `--accent` | `#b294f0` | Light-purple accent — links, highlights, glow |
 | `--accent-soft` | `#8a7ab8` | Dimmer accent variant |
-| `--accent-glow` | `rgba(178,148,240,.35)` | Glow/shadow effects |
+| `--accent-glow` | `color-mix(in srgb, var(--accent) 35%, transparent)` | Glow/shadow effects |
 | `--font-display` | `'Space Grotesk', ui-sans-serif, sans-serif` | Headings (h1–h4) |
 | `--font-body` | `'Inter', ui-sans-serif, sans-serif` | Body text |
 
-- **To re-theme the accent color**: change only `--accent`, `--accent-soft`,
-  `--accent-glow`. Every button, link, glow and highlight updates automatically.
+- **To re-theme the accent color**: change `--accent` and `--accent-soft`.
+  `--accent-glow` and every button, link, glow and highlight follow automatically.
 - **To re-theme backgrounds/text**: change `--bg`, `--bg-alt`, `--fg`,
   `--fg-dim`, `--fg-faint`.
 - **To swap fonts**: update the Google Fonts `<link>` tag near the top of
@@ -88,6 +91,11 @@ to change:
 Cross-cutting: GSAP preloader w/ percentage counter, scroll progress bar,
 `IntersectionObserver` fade-up reveals, cursor-following glow, tilt-on-hover
 on every card.
+
+Performance rules: animate only `transform`/`opacity`, wrap scroll/pointer
+handlers in `perFrame()`, and keep the Three.js loop paused while the hero is
+off screen. Tilt is off for touch, and motion is reduced for visitors with
+`prefers-reduced-motion`.
 
 ## Projects data model
 
@@ -132,7 +140,8 @@ handles it. To deploy a change: clone, edit, `git add -A && git commit -m "..." 
 
 | I want to... | Edit this |
 |---|---|
-| Change the accent color | `--accent`, `--accent-soft`, `--accent-glow` in `:root` |
+| Change the accent color | `--accent`, `--accent-soft` in `:root` |
+| Change the link preview | `og:*` and `twitter:*` meta tags in `<head>` |
 | Change background/text colors | `--bg`, `--bg-alt`, `--fg`, `--fg-dim`, `--fg-faint` |
 | Change fonts | Google Fonts `<link>` tag, then `--font-display` / `--font-body` |
 | Add/remove/reorder a project | `#projects-data` JSON array |
@@ -156,6 +165,3 @@ handles it. To deploy a change: clone, edit, `git add -A && git commit -m "..." 
   point DNS at GitHub's servers.
 - **Analytics**: no visitor tracking yet — would need a client-side script
   (Plausible, Simple Analytics, or Google Analytics) in `<head>`.
-- **SEO / social preview**: no Open Graph (`og:image`, `og:title`) meta
-  tags yet — a shared link currently shows no preview card on
-  WhatsApp/LinkedIn/Twitter.
